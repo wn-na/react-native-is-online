@@ -1,21 +1,8 @@
-#import "IsOnline.h"
+#import <React/RCTBridgeModule.h>
+#import <React/RCTEventEmitter.h>
 
-@implementation IsOnline
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
-
-    return result;
-}
-
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
-    (const facebook::react::ObjCTurboModule::InitParams &)params
-{
-    return std::make_shared<facebook::react::NativeIsOnlineSpecJSI>(params);
-}
-
-+ (NSString *)moduleName
-{
-  return @"IsOnline";
-}
-
+@interface RCT_EXTERN_MODULE(IsOnline, RCTEventEmitter)
+RCT_EXTERN__BLOCKING_SYNCHRONOUS_METHOD(start:(NSString) url timer:(NSNumber) timer)
+RCT_EXTERN__BLOCKING_SYNCHRONOUS_METHOD(stop)
+RCT_EXTERN_METHOD(getReport:(NSString) url resolver:(RCTPromiseResolveBlock) resolve rejecter:(RCTPromiseRejectBlock) reject)
 @end
